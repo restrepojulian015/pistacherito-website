@@ -876,6 +876,13 @@ video.variant-img {
     color: var(--ink-muted);
 }
 
+/* Short standalone descriptions: 25% larger on desktop */
+@media (min-width: 769px) {
+    .variant-details--lead p {
+        font-size: 1.25em;
+    }
+}
+
 .variant-details p strong,
 .ingredient-list strong {
     color: var(--green-800);

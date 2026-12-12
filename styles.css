@@ -491,13 +491,13 @@ a {
 }
 
 @media (min-width: 860px) {
-    .featured-grid,
     .catalog-grid {
         --cols: 3;
     }
 }
 
-@media (min-width: 1140px) {
+/* 8 featured cards: 2 columns until 4 fit, so rows stay complete */
+@media (min-width: 960px) {
     .featured-grid {
         --cols: 4;
     }

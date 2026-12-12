@@ -140,25 +140,13 @@ a {
     padding-inline: var(--gutter);
 }
 
-/* Section headers: centered with a gold accent rule */
+/* Section headers: centered */
 .featured h2,
 .catalog h2,
 .quote-form h2 {
     font-size: var(--fs-h2);
     text-align: center;
     margin-bottom: var(--space-4);
-}
-
-.featured h2::after,
-.catalog h2::after,
-.quote-form h2::after {
-    content: '';
-    display: block;
-    width: 56px;
-    height: 3px;
-    margin: var(--space-4) auto 0;
-    border-radius: var(--radius-pill);
-    background: var(--gold-500);
 }
 
 /* ---------- Header & navigation ---------- */
@@ -205,10 +193,11 @@ a {
 
 .nav-menu a {
     display: block;
-    padding: var(--space-2) var(--space-4);
+    padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-pill);
     color: var(--ink);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
     font-weight: 500;
     text-decoration: none;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -254,7 +243,8 @@ a {
     transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (max-width: 860px) {
+/* 7 nav items need ~1000px; collapse to the hamburger below that */
+@media (max-width: 1100px) {
     .hamburger {
         display: flex;
     }
@@ -503,13 +493,13 @@ a {
 }
 
 @media (min-width: 860px) {
-    .featured-grid,
     .catalog-grid {
         --cols: 3;
     }
 }
 
-@media (min-width: 1140px) {
+/* 8 featured cards: 2 columns until 4 fit, so rows stay complete */
+@media (min-width: 960px) {
     .featured-grid {
         --cols: 4;
     }
@@ -839,6 +829,30 @@ video.variant-img {
     min-height: 420px;
 }
 
+/* Media that must be shown whole (portrait video/photo with text, logos):
+   the box follows the media ratio and the media is contained, not cropped */
+.variant-image.variant-image--portrait,
+.variant-image.variant-image--square {
+    min-height: 0;
+    align-self: center;
+    width: 100%;
+}
+
+.variant-image.variant-image--portrait {
+    aspect-ratio: 9 / 16;
+    max-height: 720px;
+}
+
+.variant-image.variant-image--square {
+    aspect-ratio: 1 / 1;
+    background: #fff;
+}
+
+.variant-image--portrait .variant-img,
+.variant-image--square .variant-img {
+    object-fit: contain;
+}
+
 .variant:hover .variant-img {
     transform: scale(1.03);
 }
@@ -860,6 +874,13 @@ video.variant-img {
 .variant-details p {
     margin-bottom: var(--space-3);
     color: var(--ink-muted);
+}
+
+/* Short standalone descriptions: 25% larger on desktop */
+@media (min-width: 769px) {
+    .variant-details--lead p {
+        font-size: 1.25em;
+    }
 }
 
 .variant-details p strong,
